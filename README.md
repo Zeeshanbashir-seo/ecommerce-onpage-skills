@@ -29,7 +29,24 @@ Not for service pages or store-wide technical SEO.
 
 ## Install
 
-**Claude Code**
+**Claude Code plugin (recommended)**
+
+Install both skills in one step (Claude Code 2.1.275 or later):
+
+```
+/plugin install ecommerce-onpage-skills --marketplace Zeeshanbashir-seo/ecommerce-onpage-skills
+```
+
+Or add the marketplace first, then install:
+
+```
+/plugin marketplace add Zeeshanbashir-seo/ecommerce-onpage-skills
+/plugin install ecommerce-onpage-skills@zeeshanbashir-skills
+```
+
+The skills then run as `/ecommerce-onpage-skills:product-page-pain-audit` and `/ecommerce-onpage-skills:category-page-pain-audit`, or Claude picks them up when you ask for a product or category page audit.
+
+**Claude Code (copy the folders instead)**
 
 Copy the skill folder into your project or personal skills folder:
 
@@ -76,4 +93,4 @@ MIT. See [LICENSE](LICENSE).
 
 ## Author
 
-Zeeshan Bashir - https://zeeshanbashir.com/
+Zeeshan Bashir - [zeeshanbashir.com](https://zeeshanbashir.com)
