@@ -1,0 +1,14 @@
+{
+  "name": "ecommerce-onpage-skills",
+  "displayName": "E-commerce On-Page Skills",
+  "version": "0.1.0",
+  "description": "Audits e-commerce product and category pages for unanswered shopper pain points and on-page SEO gaps, then writes the fixes",
+  "author": {
+    "name": "Zeeshan Bashir",
+    "url": "https://zeeshanbashir.com"
+  },
+  "homepage": "https://github.com/Zeeshanbashir-seo/ecommerce-onpage-skills",
+  "repository": "https://github.com/Zeeshanbashir-seo/ecommerce-onpage-skills",
+  "license": "MIT",
+  "keywords": ["ecommerce", "seo", "aeo", "product-page", "category-page", "cro", "pain-points"]
+}
