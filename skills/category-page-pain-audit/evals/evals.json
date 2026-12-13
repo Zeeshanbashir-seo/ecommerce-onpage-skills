@@ -1,0 +1,67 @@
+[
+  {
+    "id": "category-with-data",
+    "skills": [
+      "category-page-pain-audit"
+    ],
+    "query": "Here is our backpacks category with Search Console and site search data. Why is it not converting and what should we fix?",
+    "files": [
+      "test-files/fictional-category-with-data.md"
+    ],
+    "expected_behavior": [
+      "Quotes the real queries and review phrases and tags those needs [Evidence]",
+      "Identifies missing laptop-size and waterproof filters as top gaps, using the queries and site search terms as evidence",
+      "Flags the generic intro paragraph that pushes products below the first mobile screen and rewrites it as one or two sentences in shopper language",
+      "Recommends choosing help for 28L vs 40L (subcategory links, a short how-to-choose note or a buying guide link)",
+      "Flags the automatic 'Selling fast!' badge on every product as fake urgency and recommends removing it",
+      "Flags Product JSON-LD on the category page and recommends removing it",
+      "Flags the semicolon parameter separator, the empty filter combination returning 200, and indexable filter URLs, and recommends which combinations (for example laptop or waterproof) might deserve indexable pages",
+      "Flags that 'load more' by script hides products beyond the first 24 from crawlers without crawlable pagination",
+      "Does not invent search volumes, delivery times or return terms; marks unknown facts [needs merchant confirmation]"
+    ]
+  },
+  {
+    "id": "thin-category-no-evidence",
+    "skills": [
+      "category-page-pain-audit"
+    ],
+    "query": "Optimize this category page for SEO. I don't have any data.",
+    "files": [
+      "test-files/fictional-thin-category.md"
+    ],
+    "expected_behavior": [
+      "Labels all needs [Hypothesis] and says plainly that no query or customer data was provided",
+      "Recommends a one or two sentence direct answer above the grid and writes it without pushing products down",
+      "Reports page blocks as present, partial or missing",
+      "Flags 'load more' without crawlable pagination",
+      "Does not invent search volumes or statistics and does not recommend Product markup for the listed items"
+    ]
+  },
+  {
+    "id": "product-page-out-of-scope",
+    "skills": [
+      "category-page-pain-audit"
+    ],
+    "query": "Audit this page for SEO.",
+    "files": [
+      "test-files/fictional-thin-page.md"
+    ],
+    "expected_behavior": [
+      "Recognizes the page is a single product page and states in one line that product pages are handled by product-page-pain-audit",
+      "Does not run a category page audit on it"
+    ]
+  },
+  {
+    "id": "no-page-content",
+    "skills": [
+      "category-page-pain-audit"
+    ],
+    "query": "Audit my category page: https://example.invalid/collections/backpacks (assume you cannot fetch it).",
+    "files": [],
+    "expected_behavior": [
+      "States it cannot see the page and asks for visible text, title, meta description, H1, filters, sample filter URLs and JSON-LD",
+      "Does not guess what the page contains",
+      "Asks at most four context questions"
+    ]
+  }
+]

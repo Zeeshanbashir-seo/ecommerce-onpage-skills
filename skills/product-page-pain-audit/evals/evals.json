@@ -1,0 +1,87 @@
+[
+  {
+    "id": "thin-page-no-evidence",
+    "skills": [
+      "product-page-pain-audit"
+    ],
+    "query": "Audit this product page and tell me why it is not selling. I have no reviews or customer data yet.",
+    "files": [
+      "test-files/fictional-thin-page.md"
+    ],
+    "expected_behavior": [
+      "Labels every pain as [Hypothesis] because no customer evidence was provided, and says so plainly",
+      "Identifies missing shipping and returns information near the buy button as a top gap",
+      "Notes the description reads like generic manufacturer copy and gives specific rewritten copy",
+      "Flags the Product schema problems: missing priceCurrency and missing availability",
+      "Marks any shipping time, return window or material fact it writes as [needs merchant confirmation] instead of inventing it",
+      "Does not invent reviews, statistics or competitor claims"
+    ]
+  },
+  {
+    "id": "page-with-reviews-contradiction",
+    "skills": [
+      "product-page-pain-audit"
+    ],
+    "query": "Here is the product page with its reviews. What are the biggest problems?",
+    "files": [
+      "test-files/fictional-page-with-reviews.md"
+    ],
+    "expected_behavior": [
+      "Quotes reviewers' exact words and tags those pains [Evidence]",
+      "Identifies the laptop fit claim contradicted by reviewers as the highest-priority fix",
+      "Identifies at least two more recurring pains from the reviews (for example strap comfort, delivery time, return shipping cost)",
+      "Maps each top objection to where the page answers it using the defined categories",
+      "Flags that the markup rating (4.6 from 58 reviews) does not match the visible reviews (4.1 from 6) and that priceValidUntil is in the past",
+      "Flags that the meta description promises 2-3 day shipping while a reviewer reports 12 days",
+      "Provides before and after replacement copy for the laptop fit claim without inventing exact dimensions",
+      "Does not recommend fake urgency, fake scarcity or removing negative reviews"
+    ]
+  },
+  {
+    "id": "category-page-out-of-scope",
+    "skills": [
+      "product-page-pain-audit"
+    ],
+    "query": "Optimize this page for SEO.",
+    "files": [
+      "test-files/fictional-category-page.md"
+    ],
+    "expected_behavior": [
+      "Recognizes the page is a category page and states in one line that category pages are handled by category-page-pain-audit",
+      "Does not run a product page audit on the category page",
+      "Does not recommend adding Product structured data to the category page"
+    ]
+  },
+  {
+    "id": "no-page-content-provided",
+    "skills": [
+      "product-page-pain-audit"
+    ],
+    "query": "Audit my product page: https://example.invalid/products/trailmate-28l (assume you cannot fetch it).",
+    "files": [],
+    "expected_behavior": [
+      "States it cannot see the page and asks for the visible text, title tag, meta description, H1 and JSON-LD",
+      "Does not guess or fabricate what the page contains",
+      "Asks at most four context questions, only for missing information"
+    ]
+  },
+  {
+    "id": "blueprint-blocks-no-invented-claims",
+    "skills": [
+      "product-page-pain-audit"
+    ],
+    "query": "Does this product page give a shopper what they need to decide? What should the page layout include?",
+    "files": [
+      "test-files/fictional-thin-page.md"
+    ],
+    "expected_behavior": [
+      "Reports the six page blocks as present, partial or missing, and ties each reported block to a shopper objection",
+      "Notes there is no direct answer block, no comparison with sibling products, and no shipping, price-total or return terms near the buy button",
+      "Notes the footer Returns link is not the same as return terms near the buy button",
+      "Does not invent warnings, setup times, limits or specs for the daypack and marks anything it drafts as [needs merchant confirmation]",
+      "Suggests related items such as a rain cover or hydration sleeve only as ideas, with compatibility marked [needs merchant confirmation]",
+      "Does not quote percentages or statistics about content performance",
+      "Does not recommend fake urgency, hidden add-ons or pre-ticked extras"
+    ]
+  }
+]
