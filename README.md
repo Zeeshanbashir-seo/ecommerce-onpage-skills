@@ -76,4 +76,4 @@ MIT. See [LICENSE](LICENSE).
 
 ## Author
 
-[YOUR NAME] - [your website or LinkedIn]
+Zeeshan Bashir - https://zeeshanbashir.com/
