@@ -1,0 +1,15 @@
+{
+  "name": "zeeshanbashir-skills",
+  "description": "Pain-point-first e-commerce on-page skills by Zeeshan Bashir",
+  "owner": {
+    "name": "Zeeshan Bashir",
+    "url": "https://zeeshanbashir.com"
+  },
+  "plugins": [
+    {
+      "name": "ecommerce-onpage-skills",
+      "source": "./",
+      "description": "Audits e-commerce product and category pages for unanswered shopper pain points and on-page SEO gaps, then writes the fixes"
+    }
+  ]
+}
