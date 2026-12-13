@@ -46,7 +46,7 @@ Zip the `product-page-pain-audit` folder (the folder itself, with `SKILL.md` ins
 **One command (after this repo is published)**
 
 ```
-npx skills add YOUR-HANDLE/YOUR-REPO --skill product-page-pain-audit
+npx skills add Zeeshanbashir-seo/ecommerce-onpage-skills --skill product-page-pain-audit
 ```
 
 **Other agents and Python workflows**
