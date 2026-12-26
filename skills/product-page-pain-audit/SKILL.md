@@ -1,6 +1,6 @@
 ---
 name: product-page-pain-audit
-description: Audits a single e-commerce product page for unanswered shopper objections and on-page SEO gaps, then rewrites the weakest elements. Use when the user shares a product page URL, pasted page text or customer reviews and asks why a product page is not converting or ranking, wants product page SEO or copy fixes, or wants the page to be easier for AI answers to cite. Also checks decision-support content, checkout reassurance and related items. Not for category pages (use category-page-pain-audit), service pages or store-wide technical SEO.
+description: Audits a single e-commerce product page for unanswered shopper objections and on-page SEO gaps, then rewrites the weakest elements. Use when the user shares a product page URL, pasted page text or customer reviews and asks why a product page is not converting or ranking, wants product page SEO or copy fixes, or wants the page to be easier for AI answers to cite. Researches shopper pains from first-party data and the public web, builds a business fact base before writing copy, and keeps structured data strictly to the product. Not for category pages (use category-page-pain-audit), service pages or store-wide technical SEO.
 ---
 
 # Product Page Pain Audit
@@ -14,20 +14,20 @@ Find what a shopper is worried about at the product page, check whether the page
 
 ## Before you start
 
-1. If `ecommerce-context.md` exists in the project, read it. If not, ask only for what is missing, at most four questions: platform, product type and price range, who buys and why, and what customer evidence exists (reviews, support questions, return reasons, search queries). A blank template is in `references/context-template.md`.
-2. Get the real page content. Fetch the URL if you have a tool for it. Otherwise ask the user to paste the visible text plus the title tag, meta description, H1 and any JSON-LD. Never audit from what a page "probably" says.
+1. **Get the real page content.** Fetch the URL if you have a tool for it. Otherwise ask the user to paste the visible text plus the title tag, meta description, H1 and all JSON-LD. Never audit from what a page "probably" says.
+2. **Check the business fact base.** Follow `references/business-fact-base.md`: read `business-facts.md` if it exists, otherwise draft one from the merchant's own pages. You may diagnose without it, but do not write replacement copy or structured data values until you have asked the user, in one grouped message, for the facts the fixes need. If the user skips the questions, use placeholders marked **[needs merchant confirmation]**.
+3. **Ask for first-party evidence.** Reviews export, support questions, return reasons, Search Console or site search queries. Ask in the same message as the fact questions.
 
 ## Workflow
 
-### 1. Collect pain evidence
+### 1. Research shopper pains
 
-Use this order of trust:
-1. Customer language the user provides: reviews, tickets, chat logs, return reasons, questions.
-2. Reviews and Q&A already on the page.
-3. Competitor reviews, if the user provides them.
-4. Your own inference, last.
-
-Quote exact customer phrases. Tag each pain **[Evidence]** (from customer language) or **[Hypothesis]** (inferred). Never invent a quote, review or statistic.
+Follow `references/pain-research-protocol.md`. In short:
+- Source order: first-party data, then the page's own reviews, then public web about this product, then public web about the category, then search features, then your own inference.
+- Use the web search and fetch tools this session has. Write a search plan of 8 to 15 queries first. Read public pages only, record no personal data, keep quotes to 25 words with URL and date.
+- Log every item with its source and whether it is about this product, a competitor or the category.
+- Rate each theme Strong, Moderate, Weak or Hypothesis. Do not build a top fix on a Weak theme alone.
+- If you have no web tools or a site is blocked, say so and ask the user for the material. Never invent a quote, thread, URL or statistic.
 
 ### 2. Cluster into objections
 
@@ -50,7 +50,11 @@ Then check the page against the six blocks in `references/page-blueprint.md` (di
 
 ### 5. Check structured data
 
-Follow `references/product-schema-notes.md`. Compare the markup with the visible page and list mismatches. Do not promise that rich results will appear.
+Follow `references/product-structured-data.md`. Strict scope:
+- Allowed: `Product` with `Offer`, `ProductGroup` for variants, `aggregateRating` and `review` only for reviews shown on the page, product-specific shipping and return policy, `BreadcrumbList` matching the visible breadcrumb.
+- Not on a product page: `Event`, `FAQPage`, `HowTo`, `LocalBusiness`, `Service`, `Article`, per-page `Organization` or `WebSite`, duplicate `Product` blocks. Recommend removing them.
+- Every property needs a visible value on the page. A missing value means the property is left out and reported, never filled in.
+- Fix the markup the platform or plugin already outputs rather than adding a second block. Do not promise rich results.
 
 ### 6. Make the page easy to cite (AEO)
 
@@ -72,11 +76,12 @@ Give the top five fixes first. For each: the finding, the evidence, the fix, and
 
 | When | Read |
 |---|---|
+| Finding pain evidence | `references/pain-research-protocol.md` |
 | Clustering shopper pains | `references/shopper-objections.md` |
 | Checking title, copy, images, structure | `references/product-page-checklist.md` |
 | Checking the page layout and blocks | `references/page-blueprint.md` |
-| Checking JSON-LD | `references/product-schema-notes.md` |
-| No store context file yet | `references/context-template.md` |
+| Checking or writing JSON-LD | `references/product-structured-data.md` |
+| Business facts, questions to ask | `references/business-fact-base.md` |
 
 ## Output format
 
@@ -86,8 +91,11 @@ Give the top five fixes first. For each: the finding, the evidence, the fix, and
 ### Bottom line
 [Two sentences: the biggest gap and the fix with most upside.]
 
+### Research summary
+[Sources read, queries run, tools that were not available, source bias.]
+
 ### Pain map
-| Objection | Evidence (exact quote or [Hypothesis]) | Where the page answers it |
+| Objection | Evidence (quote, source, strength, or [Hypothesis]) | Where the page answers it |
 |---|---|---|
 
 ### Page blocks
@@ -98,11 +106,19 @@ Give the top five fixes first. For each: the finding, the evidence, the fix, and
 1. **[Fix title]** - Finding: ... | Evidence: ... | Fix: ...
    Before: "..."  After: "..."
 
-### On-page and schema notes
-[Only what matters. Mismatches between markup and visible content.]
+### On-page notes
+[Only what matters.]
+
+### Structured data
+| Property | Value | Visible on page where | Status |
+|---|---|---|---|
+[Then corrected JSON-LD with only sourced properties. Types to remove and why.]
 
 ### Could not verify
-[Facts needing the merchant, marked [needs merchant confirmation]. Evidence you did not have.]
+[Facts needing the merchant, marked [needs merchant confirmation]. Evidence or sources you could not reach.]
+
+### Evidence log
+[Every quote with source type, URL, date and level (product, competitor, category).]
 
 ### What to test
 [One or two tests, each with the metric to watch.]
@@ -110,7 +126,8 @@ Give the top five fixes first. For each: the finding, the evidence, the fix, and
 
 ## Quality bar
 
-- Every finding points to a page element or a customer quote. Remove any finding that does not.
+- Every finding points to a page element or a sourced customer quote. Remove any finding that does not.
+- Never invent a quote, URL, thread, review count, GTIN, SKU, price or date. If you did not open the source, it does not exist for this audit.
 - Never state product facts you were not given: sizes, delivery times, warranty terms, certifications. Write the copy with a placeholder and mark it **[needs merchant confirmation]**.
 - No filler advice such as "improve UX", "add more keywords" or "make it engaging". Say what to change and write the change.
 - Do not explain basics such as what a title tag is. Apply the rules.

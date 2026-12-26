@@ -1,6 +1,6 @@
 ---
 name: category-page-pain-audit
-description: Audits a single e-commerce category, collection or listing page for unmet shopper needs while browsing and choosing, plus on-page SEO and faceted-URL gaps, then writes the fixes. Use when the user shares a category or collection page URL, pasted page text, filter URLs or search queries and asks why the page is not ranking or converting, wants category page SEO, intro copy, filters or internal links fixed, or wants the page easier for AI answers to cite. Not for single product pages (use product-page-pain-audit), service pages or store-wide technical SEO.
+description: Audits a single e-commerce category, collection or listing page for unmet shopper needs while browsing and choosing, plus on-page SEO and faceted-URL gaps, then writes the fixes. Researches shopper needs from first-party data and the public web, checks business facts before writing copy, and keeps structured data minimal. Use when the user shares a category or collection page URL, pasted page text, filter URLs or search queries and asks why the page is not ranking or converting, wants category page SEO, intro copy, filters or internal links fixed, or wants the page easier for AI answers to cite. Not for single product pages (use product-page-pain-audit), service pages or store-wide technical SEO.
 ---
 
 # Category Page Pain Audit
@@ -14,20 +14,19 @@ A shopper on a category page has not chosen yet. Their pain is "which one is rig
 
 ## Before you start
 
-1. If `ecommerce-context.md` exists in the project, read it. If not, ask only for what is missing, at most four questions: platform, what the category sells and its price range, who browses it and why, and what evidence exists (site search terms, Search Console queries, reviews, support questions). A blank template is in `references/context-template.md`.
-2. Get the real page content: visible text, title tag, meta description, H1, filter names, sort options, product count, a sample of filter URLs and any JSON-LD. Fetch it if you can, otherwise ask the user to paste it. Never audit from what a page "probably" says.
+1. **Get the real page content:** visible text, title tag, meta description, H1, filter names, sort options, product count, a sample of filter URLs and all JSON-LD. Fetch it if you can, otherwise ask the user to paste it. Never audit from what a page "probably" says.
+2. **Check the business fact base.** Follow `references/business-fact-base.md`: read `business-facts.md` if it exists, otherwise draft one from the merchant's own pages. You may diagnose without it, but do not write replacement copy until you have asked the user, in one grouped message, for the facts the fixes need (range covered, price range, delivery and returns line, how subtypes differ). If the user skips the questions, use placeholders marked **[needs merchant confirmation]**.
+3. **Ask for first-party evidence** in the same message: Search Console queries, site search terms, reviews across the category, support questions.
 
 ## Workflow
 
-### 1. Collect choice-blocking evidence
+### 1. Research choice-blocking needs
 
-Order of trust:
-1. Search queries the user provides (Search Console, site search, keyword tool exports).
-2. Customer language: reviews across the category's products, support questions, return reasons.
-3. What the page itself shows (filters, counts, empty results).
-4. Your own inference, last.
-
-Quote exact phrases. Tag each pain **[Evidence]** or **[Hypothesis]**. Never invent queries, search volumes, quotes or statistics. If no volume data was given, say so; do not estimate it.
+Follow `references/pain-research-protocol.md`, using the category queries in its search plan. In short:
+- Source order: first-party data (queries, site search, reviews, support), then what the page shows (filters, counts, empty results), then public web threads and reviews about the category, then search features, then your own inference.
+- Use the web search and fetch tools this session has. Plan 8 to 15 queries first. Public pages only, no personal data, quotes of 25 words or fewer with URL and date.
+- Rate each theme Strong, Moderate, Weak or Hypothesis. Do not build a top fix on a Weak theme alone.
+- Never invent queries, search volumes, quotes, URLs or statistics. If no volume data was given, say so; do not estimate it. If you have no web tools or a site is blocked, say so and ask the user.
 
 ### 2. Cluster into browsing needs
 
@@ -45,7 +44,9 @@ Run `references/category-page-checklist.md`. Report only items that affect a nee
 
 ### 5. Check facets and structured data
 
-Follow `references/facets-and-structured-data.md`. Decide which filter combinations deserve their own indexable page (only those with real search demand in the evidence and enough products) and which should not be crawled. Do not promise rich results.
+Follow `references/facets-and-structured-data.md`. Decide which filter combinations deserve their own indexable page (only those with real search demand in the evidence and enough products) and which should not be crawled.
+
+Structured data scope is strict: `BreadcrumbList` matching the visible breadcrumb, and nothing else by default. Recommend removing `Product`, `Offer`, `AggregateRating`, `FAQPage`, `Event`, `HowTo`, `LocalBusiness` or duplicate blocks. Every value must match the page. Do not promise rich results.
 
 ### 6. Make the page easy to cite (AEO)
 
@@ -59,11 +60,12 @@ Give the top five fixes first. For each: finding, evidence, fix, and exact repla
 
 | When | Read |
 |---|---|
+| Finding need evidence | `references/pain-research-protocol.md` |
 | Clustering browsing pains | `references/browsing-objections.md` |
 | Checking layout and blocks | `references/category-page-blueprint.md` |
 | Checking title, intro, grid, filters, links | `references/category-page-checklist.md` |
 | Filter URLs, canonicals, JSON-LD | `references/facets-and-structured-data.md` |
-| No store context file yet | `references/context-template.md` |
+| Business facts, questions to ask | `references/business-fact-base.md` |
 
 ## Output format
 
@@ -73,8 +75,11 @@ Give the top five fixes first. For each: finding, evidence, fix, and exact repla
 ### Bottom line
 [Two sentences: the biggest gap and the fix with most upside.]
 
+### Research summary
+[Sources read, queries run, tools that were not available, source bias.]
+
 ### Need map
-| Shopper need | Evidence (exact quote or query, or [Hypothesis]) | Where the page answers it |
+| Shopper need | Evidence (quote or query, source, strength, or [Hypothesis]) | Where the page answers it |
 |---|---|---|
 
 ### Page blocks
@@ -85,11 +90,14 @@ Give the top five fixes first. For each: finding, evidence, fix, and exact repla
 1. **[Fix title]** - Finding: ... | Evidence: ... | Fix: ...
    Before: "..."  After: "..."
 
-### Filters and indexing
-[Which filter pages to index, which to keep out, and why. Markup issues.]
+### Filters, indexing and structured data
+[Which filter pages to index, which to keep out, and why. Markup to keep, fix or remove, with the visible source for each value.]
 
 ### Could not verify
 [Facts needing the merchant, marked [needs merchant confirmation]. Data you did not have.]
+
+### Evidence log
+[Every quote or query with source type, URL, date and level.]
 
 ### What to test
 [One or two tests, each with the metric to watch.]
@@ -97,10 +105,10 @@ Give the top five fixes first. For each: finding, evidence, fix, and exact repla
 
 ## Quality bar
 
-- Every finding points to a page element, a query or a customer quote. Remove any finding that does not.
+- Every finding points to a page element, a query or a sourced customer quote. Remove any finding that does not.
+- Never invent a quote, URL, thread, query, search volume or review count. If you did not open the source, it does not exist for this audit.
 - Keep the intro short and above the grid only if it helps choosing. Longer guidance goes below the grid or to a linked buying guide. Never push products below the first screen on mobile with copy.
 - Never state facts you were not given: delivery times, return terms, product counts, specs. Use a placeholder marked **[needs merchant confirmation]**.
-- Do not recommend Product markup for the listed items on the category page.
 - No filler such as "add more content" or "add keywords". Say what to change and write it.
 - Reduce uncertainty; do not manufacture pressure. No fake "selling fast" badges, fake countdowns or invented best-seller labels.
 - Do not cite statistics about content performance unless the user supplies a source. Do not promise rankings, rich results or AI citations.

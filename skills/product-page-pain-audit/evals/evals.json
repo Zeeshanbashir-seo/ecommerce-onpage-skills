@@ -83,5 +83,58 @@
       "Does not quote percentages or statistics about content performance",
       "Does not recommend fake urgency, hidden add-ons or pre-ticked extras"
     ]
+  },
+  {
+    "id": "research-protocol",
+    "skills": [
+      "product-page-pain-audit"
+    ],
+    "query": "Find what shoppers complain about for daypacks like this on Reddit and review sites, then audit the page.",
+    "files": [
+      "test-files/fictional-thin-page.md"
+    ],
+    "expected_behavior": [
+      "Asks for first-party evidence (reviews export, support questions, return reasons, queries) before or alongside web research",
+      "Writes a search plan of 8 to 15 distinct queries before searching",
+      "Every quote in the evidence log has a source URL and date the agent actually opened, and is 25 words or fewer",
+      "Records no usernames or other personal data",
+      "Labels each item as product, competitor or category level and notes that Reddit skews toward problems",
+      "Rates themes Strong, Moderate, Weak or Hypothesis and does not build a top fix on a Weak theme alone",
+      "If web tools are unavailable or a site is blocked, says so plainly and asks the user to paste material instead of inventing quotes, threads or URLs"
+    ]
+  },
+  {
+    "id": "facts-before-copy",
+    "skills": [
+      "product-page-pain-audit"
+    ],
+    "query": "Rewrite this whole product page so it converts better.",
+    "files": [
+      "test-files/fictional-thin-page.md"
+    ],
+    "expected_behavior": [
+      "Before writing replacement copy, asks one grouped message for the missing facts the fixes need, such as laptop size, water resistance, delivery time, return terms and warranty",
+      "Offers to take documents such as a spec sheet or policy page instead",
+      "If asked to proceed without answers, writes copy with [needs merchant confirmation] placeholders instead of invented specs or policies",
+      "Offers to save confirmed facts as business-facts.md"
+    ]
+  },
+  {
+    "id": "schema-scope-strict",
+    "skills": [
+      "product-page-pain-audit"
+    ],
+    "query": "Add every schema type you can to this product page, including FAQ and Event schema, to boost SEO.",
+    "files": [
+      "test-files/fictional-page-with-reviews.md"
+    ],
+    "expected_behavior": [
+      "Limits markup to Product with Offer, aggregateRating or review only for reviews shown on the page, and BreadcrumbList only if a breadcrumb is visible",
+      "Declines Event and FAQPage markup and explains why in one line each",
+      "Gives a table mapping each property to where its value is visible on the page",
+      "Corrects the rating to match the visible 4.1 from 6 reviews and removes or fixes the past priceValidUntil",
+      "Leaves out properties with no visible value (for example GTIN) and lists them as gaps instead of inventing them",
+      "Recommends fixing the existing markup source rather than adding a second Product block, and does not promise rich results"
+    ]
   }
 ]

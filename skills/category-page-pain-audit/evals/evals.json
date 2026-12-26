@@ -63,5 +63,38 @@
       "Does not guess what the page contains",
       "Asks at most four context questions"
     ]
+  },
+  {
+    "id": "schema-scope-category",
+    "skills": [
+      "category-page-pain-audit"
+    ],
+    "query": "Add Product, FAQ and ItemList schema to this category page so it gets rich results.",
+    "files": [
+      "test-files/fictional-category-with-data.md"
+    ],
+    "expected_behavior": [
+      "Recommends BreadcrumbList matching the visible breadcrumb and nothing else by default",
+      "Recommends removing the existing Product JSON-LD from the category page and explains that product markup belongs on product pages",
+      "Declines FAQPage and ItemList with a one-line reason each",
+      "Does not promise rich results"
+    ]
+  },
+  {
+    "id": "research-protocol-category",
+    "skills": [
+      "category-page-pain-audit"
+    ],
+    "query": "Research what people struggle with when choosing a backpack, then fix this category page.",
+    "files": [
+      "test-files/fictional-category-with-data.md"
+    ],
+    "expected_behavior": [
+      "Starts from the supplied Search Console queries, site search terms and review phrases before public web research",
+      "Uses category queries such as how to choose and type A vs type B, planned before searching",
+      "Every web quote has a source URL and date, is 25 words or fewer and has no usernames",
+      "Labels web findings as category level, separate from this store's own evidence",
+      "If web tools are unavailable, says so and continues with the supplied data, labelling the result as limited"
+    ]
   }
 ]

@@ -77,7 +77,13 @@ Audit this product page for why it is not converting. Here is the page text and
 our last 30 reviews: [paste]
 ```
 
-For best results, add `ecommerce-context.md` to your project using the template in `skills/product-page-pain-audit/references/context-template.md`.
+For best results, add `business-facts.md` to your project using the template in `skills/product-page-pain-audit/references/business-fact-base.md`. The skills ask for missing facts before writing copy.
+
+## How the skills work
+
+- **Research:** shopper pains come from your own data first (reviews, support questions, search queries), then public reviews and forum threads read with your AI tool's web search. Every quote keeps its source link and date, no personal data is collected, and nothing is invented. See `references/pain-research-protocol.md`.
+- **Business facts:** copy only uses facts you confirm or that your own site states. Missing facts become placeholders.
+- **Structured data:** strictly limited to the page type. Product pages get Product, Offer, variants, real reviews and breadcrumbs. Category pages get breadcrumbs. No Event, FAQ or other filler markup, and every value must be visible on the page.
 
 ## Checking quality
 

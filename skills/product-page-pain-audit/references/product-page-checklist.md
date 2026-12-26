@@ -33,7 +33,7 @@ Contents:
 
 ## 4. Variants, stock and structure
 
-- Each variant that shoppers search for separately has a clear way to reach it (see `product-schema-notes.md` for markup guidance).
+- Each variant that shoppers search for separately has a clear way to reach it (see `product-structured-data.md` for markup guidance).
 - Out-of-stock behavior: keep the page, show clear status, offer a restock notice or the closest alternative. Do not leave a dead end.
 - Check duplicate product pages created by filters, sorting or tracking parameters.
 
