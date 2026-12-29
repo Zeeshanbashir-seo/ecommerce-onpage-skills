@@ -1,6 +1,6 @@
 # E-commerce On-Page Skills
 
-Agent skills for e-commerce on-page optimization of product pages and category pages that start from what shoppers are worried about, not from a checklist.
+Agent skills for e-commerce that start from what shoppers are worried about, not from a checklist. Find the pain points first, then fix the product and category pages.
 
 Most product page advice says "add a better title and schema." These skills first find the questions and doubts that stop a shopper from buying, check whether the page answers them where the shopper will look, and then fix the on-page elements that carry those answers.
 
@@ -16,6 +16,7 @@ Not for service pages or store-wide technical SEO.
 
 | Skill | What it does | Status |
 |---|---|---|
+| [`customer-pain-points`](skills/customer-pain-points) | Finds and ranks customer pain points from reviews, surveys, chats and calls, with a quote behind each one, then turns the strongest customer words into headlines and copy lines. Includes ecommerce and UK automotive guides | v0.1 |
 | [`product-page-pain-audit`](skills/product-page-pain-audit) | Audits one product page for unanswered shopper objections, page-structure gaps (direct answer, differentiation, comparison, checkout reassurance, proof, related items) and on-page SEO gaps, then rewrites the weakest elements | v0.1 |
 | [`category-page-pain-audit`](skills/category-page-pain-audit) | Audits one category or collection page for what stops shoppers choosing: intro, choosing help, filters in shopper language, faceted URLs, pagination, internal links | v0.1 |
 | `product-page-aeo` | Making product facts easy for AI answers to cite | planned |
@@ -31,7 +32,7 @@ Not for service pages or store-wide technical SEO.
 
 **Claude Code plugin (recommended)**
 
-Install both skills in one step (Claude Code 2.1.275 or later):
+Install all the skills in one step (Claude Code 2.1.275 or later):
 
 ```
 /plugin install ecommerce-onpage-skills --marketplace Zeeshanbashir-seo/ecommerce-onpage-skills
@@ -44,33 +45,42 @@ Or add the marketplace first, then install:
 /plugin install ecommerce-onpage-skills@zeeshanbashir-skills
 ```
 
-The skills then run as `/ecommerce-onpage-skills:product-page-pain-audit` and `/ecommerce-onpage-skills:category-page-pain-audit`, or Claude picks them up when you ask for a product or category page audit.
+The skills then run as `/ecommerce-onpage-skills:customer-pain-points`, `/ecommerce-onpage-skills:product-page-pain-audit` and `/ecommerce-onpage-skills:category-page-pain-audit`, or Claude picks them up when you ask about customer pain points or a page audit.
 
 **Claude Code (copy the folders instead)**
 
 Copy the skill folder into your project or personal skills folder:
 
 ```
-cp -r skills/product-page-pain-audit skills/category-page-pain-audit .claude/skills/
+cp -r skills/customer-pain-points skills/product-page-pain-audit skills/category-page-pain-audit .claude/skills/
 ```
 
 Personal skills for all projects live in `~/.claude/skills/`.
 
 **Claude app (web or desktop)**
 
-Zip the `product-page-pain-audit` folder (the folder itself, with `SKILL.md` inside) and upload it in the app's Skills settings. Menu names change, so look under Settings for Skills or Capabilities.
+Zip the folder of the skill you want, such as `customer-pain-points` (the folder itself, with `SKILL.md` inside) and upload it in the app's Skills settings. Menu names change, so look under Settings for Skills or Capabilities.
 
-**One command (after this repo is published)**
+**One command**
 
 ```
-npx skills add Zeeshanbashir-seo/ecommerce-onpage-skills --skill product-page-pain-audit
+npx skills add Zeeshanbashir-seo/ecommerce-onpage-skills --skill customer-pain-points
 ```
 
 **Other agents and Python workflows**
 
-Skills are plain-text instructions, not Python code. Agents that support the Agent Skills format can load the folder directly. If your tool does not, you can paste the contents of `SKILL.md` into the system prompt and give the agent access to the files in `references/`.
+Skills are mostly plain-text instructions. `customer-pain-points` also has one small Python script that counts tagged comments. Agents that support the Agent Skills format can load the folder directly. If your tool does not, you can paste the contents of `SKILL.md` into the system prompt and give the agent access to the files in `references/`.
 
 ## Use it
+
+Find the pain points:
+
+```
+Here are 40 answers from our exit poll. What is stopping people from buying?
+[paste, with names and contact details removed]
+```
+
+Then audit the page:
 
 ```
 Audit this product page for why it is not converting. Here is the page text and
@@ -87,11 +97,15 @@ For best results, add `business-facts.md` to your project using the template in 
 
 ## Checking quality
 
-Test cases live in `skills/product-page-pain-audit/evals/`. The test pages are fictional. See the evals README for how to run them.
+Test cases live in each skill's `evals/` folder. The test pages are fictional. See the evals README for how to run them.
+
+## How skills are built and tested
+
+Every skill follows the [skill framework](docs/skill-framework.md): one job, real work first, evidence before advice, and pass or fail test cases. You can use it for your own skills.
 
 ## Contributing
 
-Real before-and-after cases, new test files and corrections are welcome through issues and pull requests. Please remove personal and customer data from anything you share.
+Industry experts, researchers, copywriters and developers are welcome, and accepted contributions are credited. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Real before-and-after cases, new test files and corrections are welcome through issues and pull requests. Industry guides for `customer-pain-points` are especially useful: copy `skills/customer-pain-points/references/industries/ecommerce.md` as a starting point. Please remove personal and customer data from anything you share, and only share comments you have the right to share.
 
 ## License
 
