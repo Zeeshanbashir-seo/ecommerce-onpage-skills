@@ -9,7 +9,7 @@
     {
       "name": "ecommerce-onpage-skills",
       "source": "./",
-      "description": "Finds and ranks customer pain points, then audits e-commerce product and category pages for the ones left unanswered and writes the fixes"
+      "description": "A library of ecommerce skills: finds and ranks customer pain points, then checks product and category pages for the ones left unanswered and writes the fixes"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "name": "ecommerce-onpage-skills",
-  "displayName": "E-commerce On-Page Skills",
-  "version": "0.2.0",
-  "description": "Finds and ranks customer pain points, then audits e-commerce product and category pages for the ones left unanswered and writes the fixes",
+  "displayName": "Ecommerce Skills",
+  "version": "0.3.0",
+  "description": "A library of ecommerce skills: finds and ranks customer pain points, then checks product and category pages for the ones left unanswered and writes the fixes",
   "author": {
     "name": "Zeeshan Bashir",
     "url": "https://zeeshanbashir.com"
