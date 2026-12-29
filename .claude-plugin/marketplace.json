@@ -9,7 +9,7 @@
     {
       "name": "ecommerce-onpage-skills",
       "source": "./",
-      "description": "Audits e-commerce product and category pages for unanswered shopper pain points and on-page SEO gaps, then writes the fixes"
+      "description": "Finds and ranks customer pain points, then audits e-commerce product and category pages for the ones left unanswered and writes the fixes"
     }
   ]
 }
