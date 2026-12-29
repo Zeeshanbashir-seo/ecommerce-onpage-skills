@@ -1,6 +1,6 @@
 ---
 name: customer-pain-points
-description: Finds customer pain points from reviews, survey answers, chat logs, call notes and forum threads, ranks them with a quote behind each one, and can turn the strongest customer words into headlines and copy lines. Use when someone shares customer comments, or says "find customer pain points", "what is stopping people buying", "find buyer objections", "analyse these reviews", "voice of customer", "VOC", "Reddit research", "what should we ask customers" or "write copy from these reviews". Built for ecommerce and automotive. For a full page audit use product-page-pain-audit or category-page-pain-audit.
+description: Finds customer pain points from reviews, survey answers, chat logs, call notes and forum threads, ranks them with a quote behind each one, and can turn the strongest customer words into headlines and copy lines. Use when someone shares customer comments, or says "find customer pain points", "what is stopping people buying", "find buyer objections", "analyse these reviews", "voice of customer", "VOC", "Reddit research", "what should we ask customers" or "write copy from these reviews". Built for ecommerce and automotive. For a full page audit use product-page-optimiser or category-page-optimiser.
 ---
 
 # Customer Pain Points
@@ -46,7 +46,7 @@ Offer a quote bank if they will be writing copy. Then offer a row for the user's
 
 ### 7. Turn it into copy, only if asked
 Read `references/voc-to-copy.md`. Write headlines and short copy lines from the ranked pain points. Do not start here: copy written before step 6 is guesswork.
-For a whole product or category page, hand over to `product-page-pain-audit` or `category-page-pain-audit`.
+For a whole product or category page, hand over to `product-page-optimiser` or `category-page-optimiser`.
 
 ## Always
 - Never invent a comment, count, source, date or product fact.
