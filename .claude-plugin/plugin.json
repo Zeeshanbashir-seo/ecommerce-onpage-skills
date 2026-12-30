@@ -1,14 +1,14 @@
 {
-  "name": "ecommerce-onpage-skills",
-  "displayName": "Ecommerce Skills",
-  "version": "0.3.0",
-  "description": "A library of ecommerce skills: finds and ranks customer pain points, then checks product and category pages for the ones left unanswered and writes the fixes",
+  "name": "ecommerce-skills",
+  "displayName": "Ecommerce SEO Skills",
+  "version": "0.4.0",
+  "description": "Ecommerce SEO skills: research customer pain points, then check product and category pages for the doubts left unanswered and write the fixes",
   "author": {
     "name": "Zeeshan Bashir",
     "url": "https://zeeshanbashir.com"
   },
-  "homepage": "https://github.com/Zeeshanbashir-seo/ecommerce-onpage-skills",
-  "repository": "https://github.com/Zeeshanbashir-seo/ecommerce-onpage-skills",
+  "homepage": "https://github.com/Zeeshanbashir-seo/ecommerce-skills",
+  "repository": "https://github.com/Zeeshanbashir-seo/ecommerce-skills",
   "license": "MIT",
   "keywords": [
     "ecommerce",
@@ -19,5 +19,9 @@
     "cro",
     "pain-points",
     "voice-of-customer"
+  ],
+  "skills": [
+    "./skills/customer-research/",
+    "./skills/on-page/"
   ]
 }

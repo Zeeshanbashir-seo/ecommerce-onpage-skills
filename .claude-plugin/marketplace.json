@@ -1,15 +1,15 @@
 {
   "name": "zeeshanbashir-skills",
-  "description": "Pain-point-first e-commerce on-page skills by Zeeshan Bashir",
+  "description": "Ecommerce SEO skills by Zeeshan Bashir",
   "owner": {
     "name": "Zeeshan Bashir",
     "url": "https://zeeshanbashir.com"
   },
   "plugins": [
     {
-      "name": "ecommerce-onpage-skills",
+      "name": "ecommerce-skills",
       "source": "./",
-      "description": "A library of ecommerce skills: finds and ranks customer pain points, then checks product and category pages for the ones left unanswered and writes the fixes"
+      "description": "Ecommerce SEO skills: research customer pain points, then check product and category pages for the doubts left unanswered and write the fixes"
     }
   ]
 }
