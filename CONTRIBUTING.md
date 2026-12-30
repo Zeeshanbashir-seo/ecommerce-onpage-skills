@@ -13,7 +13,7 @@ These skills get better when people who do the work every day correct them. You 
 | Anyone using a skill | A case it got wrong, and what the right answer was |
 
 ## Small change
-[Open an issue](https://github.com/Zeeshanbashir-seo/ecommerce-onpage-skills/issues) and say which skill, what happened, and what you expected.
+[Open an issue](https://github.com/Zeeshanbashir-seo/ecommerce-skills/issues) and say which skill, what happened, and what you expected.
 
 ## Bigger change
 1. Open an issue first, so nobody does the same work twice.

@@ -1,6 +1,6 @@
-# Ecommerce Skills
+# Ecommerce SEO Skills
 
-One library of agent skills for online stores. They start from what shoppers are worried about, not from a checklist: find the pain points first, then fix the product and category pages.
+One library of ecommerce SEO skills for AI agents. Customer research is part of it, because a page can only answer the doubts you know about: find the pain points first, then fix the product and category pages.
 
 Most product page advice says "add a better title and schema." These skills first find the questions and doubts that stop a shopper from buying, check whether the page answers them where the shopper will look, and then fix the on-page elements that carry those answers.
 
@@ -16,18 +16,18 @@ Not for service pages or store-wide technical SEO.
 
 One install gives you all of them. Each skill does one job, and your agent picks the right one from what you ask.
 
-### Research
+### Customer research
 
 | Skill | What it does | Status |
 |---|---|---|
-| [`customer-pain-points`](skills/customer-pain-points) | Finds and ranks customer pain points from reviews, surveys, chats and calls, with a quote behind each one, then turns the strongest customer words into headlines and copy lines. Includes ecommerce and UK automotive guides | v0.1 |
+| [`customer-pain-points`](skills/customer-research/customer-pain-points) | Finds and ranks customer pain points from reviews, surveys, chats and calls, with a quote behind each one, then turns the strongest customer words into headlines and copy lines. Includes ecommerce and UK automotive guides | v0.1 |
 
-### Page optimisation
+### On-page SEO
 
 | Skill | What it does | Status |
 |---|---|---|
-| [`product-page-optimiser`](skills/product-page-optimiser) | Checks one product page for unanswered shopper objections, page-structure gaps (direct answer, differentiation, comparison, checkout reassurance, proof, related items) and on-page SEO gaps, then rewrites the weakest elements | v0.1 |
-| [`category-page-optimiser`](skills/category-page-optimiser) | Checks one category or collection page for what stops shoppers choosing: intro, choosing help, filters in shopper language, faceted URLs, pagination, internal links | v0.1 |
+| [`product-page-optimiser`](skills/on-page/product-page-optimiser) | Checks one product page for unanswered shopper objections, page-structure gaps (direct answer, differentiation, comparison, checkout reassurance, proof, related items) and on-page SEO gaps, then rewrites the weakest elements | v0.1 |
+| [`category-page-optimiser`](skills/on-page/category-page-optimiser) | Checks one category or collection page for what stops shoppers choosing: intro, choosing help, filters in shopper language, faceted URLs, pagination, internal links | v0.1 |
 
 ### AI search
 
@@ -35,7 +35,18 @@ One install gives you all of them. Each skill does one job, and your agent picks
 |---|---|---|
 | `product-page-aeo` | Makes product facts easy for AI answers to cite | planned |
 
+> **New name and folders in 0.4.0:** this repository was called `ecommerce-onpage-skills`. Old links still forward here. The skill names have not changed, but the plugin is now `ecommerce-skills`, so if you installed the old plugin, remove it and install again.
+>
 > **Renamed in 0.3.0:** `product-page-pain-audit` is now `product-page-optimiser`, and `category-page-pain-audit` is now `category-page-optimiser`. If you installed the old ones, remove them and install again.
+
+## Built on real projects
+
+The reference files include situations from Zeeshan Bashir's seven years of work in ecommerce and automotive. Clients are not named, and each file says what happened, what changed and what to check on your own store.
+
+- [Ecommerce scenarios](skills/customer-research/customer-pain-points/references/industries/ecommerce-scenarios.md)
+- [Automotive scenarios](skills/customer-research/customer-pain-points/references/industries/automotive-scenarios.md)
+
+They help the skills ask better questions. They are never used as evidence about your customers.
 
 ## What makes it different
 
@@ -51,24 +62,24 @@ One install gives you all of them. Each skill does one job, and your agent picks
 Install all the skills in one step (Claude Code 2.1.275 or later):
 
 ```
-/plugin install ecommerce-onpage-skills --marketplace Zeeshanbashir-seo/ecommerce-onpage-skills
+/plugin install ecommerce-skills --marketplace Zeeshanbashir-seo/ecommerce-skills
 ```
 
 Or add the marketplace first, then install:
 
 ```
-/plugin marketplace add Zeeshanbashir-seo/ecommerce-onpage-skills
-/plugin install ecommerce-onpage-skills@zeeshanbashir-skills
+/plugin marketplace add Zeeshanbashir-seo/ecommerce-skills
+/plugin install ecommerce-skills@zeeshanbashir-skills
 ```
 
-The skills then run as `/ecommerce-onpage-skills:customer-pain-points`, `/ecommerce-onpage-skills:product-page-optimiser` and `/ecommerce-onpage-skills:category-page-optimiser`, or Claude picks them up when you ask about customer pain points or a page audit.
+The skills then run as `/ecommerce-skills:customer-pain-points`, `/ecommerce-skills:product-page-optimiser` and `/ecommerce-skills:category-page-optimiser`, or Claude picks them up when you ask about customer pain points or a page audit.
 
 **Claude Code (copy the folders instead)**
 
 Copy the skill folder into your project or personal skills folder:
 
 ```
-cp -r skills/customer-pain-points skills/product-page-optimiser skills/category-page-optimiser .claude/skills/
+cp -r skills/customer-research/customer-pain-points skills/on-page/product-page-optimiser skills/on-page/category-page-optimiser .claude/skills/
 ```
 
 Personal skills for all projects live in `~/.claude/skills/`.
@@ -80,13 +91,13 @@ Zip the folder of the skill you want, such as `customer-pain-points` (the folder
 **One command**
 
 ```
-npx skills add Zeeshanbashir-seo/ecommerce-onpage-skills
+npx skills add Zeeshanbashir-seo/ecommerce-skills
 ```
 
 To install one skill only, add its name:
 
 ```
-npx skills add Zeeshanbashir-seo/ecommerce-onpage-skills --skill product-page-optimiser
+npx skills add Zeeshanbashir-seo/ecommerce-skills --skill product-page-optimiser
 ```
 
 **Other agents and Python workflows**
@@ -109,7 +120,7 @@ Audit this product page for why it is not converting. Here is the page text and
 our last 30 reviews: [paste]
 ```
 
-For best results, add `business-facts.md` to your project using the template in `skills/product-page-optimiser/references/business-fact-base.md`. The skills ask for missing facts before writing copy.
+For best results, add `business-facts.md` to your project using the template in `skills/on-page/product-page-optimiser/references/business-fact-base.md`. The skills ask for missing facts before writing copy.
 
 ## How the skills work
 
@@ -127,7 +138,7 @@ Every skill follows the [skill framework](docs/skill-framework.md): one job, rea
 
 ## Contributing
 
-Industry experts, researchers, copywriters and developers are welcome, and accepted contributions are credited. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Real before-and-after cases, new test files and corrections are welcome through issues and pull requests. Industry guides for `customer-pain-points` are especially useful: copy `skills/customer-pain-points/references/industries/ecommerce.md` as a starting point. Please remove personal and customer data from anything you share, and only share comments you have the right to share.
+Industry experts, researchers, copywriters and developers are welcome, and accepted contributions are credited. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Real before-and-after cases, new test files and corrections are welcome through issues and pull requests. Industry guides for `customer-pain-points` are especially useful: copy `skills/customer-research/customer-pain-points/references/industries/ecommerce.md` as a starting point. Please remove personal and customer data from anything you share, and only share comments you have the right to share.
 
 ## License
 
